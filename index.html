@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Lover Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Splash Screen CSS -->
+    <style>
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #383848 0%, #1a1a2e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+        }
+        
+        .splash-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .logo-loader {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 0 10px rgba(228, 185, 91, 0.5));
+        }
+        
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            border-top-color: #e4b95b;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        body.loaded .splash-screen {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        /* Smooth content reveal */
+        main, footer {
+            opacity: 0;
+            animation: fadeInContent 1s ease-out 0.5s forwards;
+        }
+        
+        @keyframes fadeInContent {
+            to { opacity: 1; }
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <img src="./img/logo.png" alt="Food Lover Logo" class="logo-loader">
+            <h2>Food Lover Restaurant</h2>
+            <div class="loader"></div>
+        </div>
+    </div>
+    
+    <!-- Header Start -->
+    <header id="home">
+        <div id="navbar">
+            <img src="./img/logo.png" alt="Food Lover Logo" class="logo">
+            
+            <!-- Hamburger Menu for Mobile - CSS Only -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            
+            <nav role="navigation" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#menu" class="nav-link">Menu</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="content">
+            <h1>Welcome To <span class="primary-text"> Food Lover </span> Restaurant</h1>
+            <p>Here you can find Most delicacies food in the world</p>
+            <a href="#contact" class="btn btn-primary">Book a Table</a>
+        </div>
+    </header>
+    <!-- Header End -->
+    
+    <main>
+        <!-- About Section Start -->
+        <section id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="hashtag"></span>The Food Lover history<span class="hashtag"></span></h2>
+                    <p class="section-subtitle">More than 25+ years of experience</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>At Food Lover, we believe that great food is more than just sustenance - it's an experience that brings people together. Our journey began in 1999 with a simple vision: to create a place where food lovers could gather and enjoy authentic, delicious meals made with love and the finest ingredients.</p>
+                        <p>Over the past 25+ years, we've perfected our recipes, trained talented chefs from around the world, and created a warm, inviting atmosphere that keeps our guests coming back. Every dish tells a story of tradition, innovation, and passion for culinary excellence.</p>
+                        <div class="about-features">
+                            <div class="feature">
+                                <i class="fas fa-award"></i>
+                                <h4>Award Winning</h4>
+                                <p>15+ culinary awards</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-users"></i>
+                                <h4>Expert Chefs</h4>
+                                <p>Professional team</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-leaf"></i>
+                                <h4>Fresh Ingredients</h4>
+                                <p>Local & organic</p>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn btn-secondary">LEARN MORE</a>
+                    </div>
+                    <div class="about-image-wrapper">
+                        <img src="./img/about_img.png" alt="Pizza" class="about-image">
+                        <div class="floating-badge">
+                            <span>25+</span>
+                            <small>Years Experience</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About Section End -->
+        
+        <!-- Offers Section Start -->
+        <section id="offers">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="hashtag"></span>Our Special Offers<span class="hashtag"></span></h2>
+                    <p class="section-subtitle">More than 25+ years of experience</p>
+                </div>
+                <div class="offers-items">
+                    <div class="offer-item">
+                        <div class="offer-badge">50% OFF</div>
+                        <img src="./img/offer1.png" alt="Quattro Pasta">
+                        <div class="offer-content">
+                            <h3>Quattro Pasta</h3>
+                            <p>A delightful blend of four cheese varieties with homemade pasta</p>
+                            <p class="price"><del>$ 55.00</del> <span class="primary-text">$18.00</span></p>
+                            <a href="#contact" class="btn btn-third">Order Now</a>
+                        </div>
+                    </div>
+                    <div class="offer-item">
+                        <div class="offer-badge">30% OFF</div>
+                        <img src="./img/offer2.png" alt="Vegertarian Pasta">
+                        <div class="offer-content">
+                            <h3>Vegertarian Pasta</h3>
+                            <p>Fresh vegetables with our special sauce and whole wheat pasta</p>
+                            <p class="price"><del>$ 55.00</del> <span class="primary-text">$18.00</span></p>
+                            <a href="#contact" class="btn btn-third">Order Now</a>
+                        </div>
+                    </div>
+                    <div class="offer-item">
+                        <div class="offer-badge">40% OFF</div>
+                        <img src="./img/offer3.png" alt="Gluten-Free Pasta">
+                        <div class="offer-content">
+                            <h3>Gluten-Free Pasta</h3>
+                            <p>Specially prepared for gluten-sensitive food lovers</p>
+                            <p class="price"><del>$ 55.00</del> <span class="primary-text">$18.00</span></p>
+                            <a href="#contact" class="btn btn-third">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Offers Section End -->
+        
+        <!-- Menu Section Start -->
+        <section id="menu">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="hashtag"></span>Our Special Menu<span class="hashtag"></span></h2>
+                    <p class="section-subtitle">Order two and get third for free</p>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-items-left">
+                        <div class="menu-item">
+                            <img src="./img/food1.png" alt="LASAL Cheese">
+                            <div class="menu-item-content">
+                                <h3>LASAL CHEESE <span class="primary-text">$18.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Cheese</span>
+                                    <span class="tag">Italian</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="./img/food2.png" alt="JUMBO CRAB SHRIMP">
+                            <div class="menu-item-content">
+                                <h3>JUMBO CRAB SHRIMP <span class="primary-text">$24.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Seafood</span>
+                                    <span class="tag">Spicy</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="./img/food3.png" alt="KOKTAIL JUCIE">
+                            <div class="menu-item-content">
+                                <h3>KOKTAIL JUCIE <span class="primary-text">$12.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Drinks</span>
+                                    <span class="tag">Fresh</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="./img/food4.png" alt="CAPO STEAK">
+                            <div class="menu-item-content">
+                                <h3>CAPO STEAK <span class="primary-text">$60.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Steak</span>
+                                    <span class="tag">Premium</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="./img/food5.png" alt="ORGANIC FRUIT SALAD">
+                            <div class="menu-item-content">
+                                <h3>ORGANIC FRUIT SALAD <span class="primary-text">$8.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Healthy</span>
+                                    <span class="tag">Vegan</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="./img/food6.png" alt="CHEESE PIZZA">
+                            <div class="menu-item-content">
+                                <h3>CHEESE PIZZA <span class="primary-text">$18.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Pizza</span>
+                                    <span class="tag">Family</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-items-right">
+                        <div class="menu-item">
+                            <img src="./img/food7.jpeg" alt="KOFTA MEAT">
+                            <div class="menu-item-content">
+                                <h3>KOFTA MEAT <span class="primary-text">$40.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Meat</span>
+                                    <span class="tag">Middle Eastern</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="./img/food8.jpeg" alt="SPANISH PIES">
+                            <div class="menu-item-content">
+                                <h3>SPANISH PIES <span class="primary-text">$14.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Spanish</span>
+                                    <span class="tag">Pastry</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="./img/food9.jpeg" alt="CHEESE TOST">
+                            <div class="menu-item-content">
+                                <h3>CHEESE TOST <span class="primary-text">$6.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Breakfast</span>
+                                    <span class="tag">Quick</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="./img/food10.jpeg" alt="FRUIT SALAD">
+                            <div class="menu-item-content">
+                                <h3>FRUIT SALAD <span class="primary-text">$14.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Healthy</span>
+                                    <span class="tag">Fresh</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="./img/food11.jpeg" alt="CHICKEN SHAWARMA">
+                            <div class="menu-item-content">
+                                <h3>CHICKEN SHAWARMA <span class="primary-text">$20.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Chicken</span>
+                                    <span class="tag">Middle Eastern</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="./img/food12.jpeg" alt="MEGA CHEESE PIZZA">
+                            <div class="menu-item-content">
+                                <h3>MEGA CHEESE PIZZA <span class="primary-text">$30.00</span></h3>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. At, explicabo.</p>
+                                <div class="menu-tags">
+                                    <span class="tag">Pizza</span>
+                                    <span class="tag">Large</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-cta">
+                    <a href="#contact" class="btn btn-secondary">EXPLORE FULL MENU</a>
+                </div>
+            </div>
+        </section>
+        <!-- Menu Section End -->
+        
+        <!-- Daytime section start-->
+        <section id="daytime">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="hashtag"></span>Opening Hours<span class="hashtag"></span></h2>
+                    <p class="section-subtitle">Serving you at all times</p>
+                </div>
+                <div class="daytime-items">
+                    <div class="daytime-item">
+                        <div class="daytime-icon">
+                            <img src="./img/breckfastIcon.png" alt="Breakfast">
+                        </div>
+                        <h3>Breakfast</h3>
+                        <p>8:00 am to 10:00 am</p>
+                    </div>
+                    <div class="daytime-item">
+                        <div class="daytime-icon">
+                            <img src="./img/lunchIcon.png" alt="Lunch">
+                        </div>
+                        <h3>Lunch</h3>
+                        <p>4:00 pm to 7:00 pm</p>
+                    </div>
+                    <div class="daytime-item">
+                        <div class="daytime-icon">
+                            <img src="./img/dinnerIcon.png" alt="Dinner">
+                        </div>
+                        <h3>Dinner</h3>
+                        <p>9:00 pm to 1:00 Am</p>
+                    </div>
+                    <div class="daytime-item">
+                        <div class="daytime-icon">
+                            <img src="./img/dessertIcon.png" alt="dessert">
+                        </div>
+                        <h3>Dessert</h3>
+                        <p>All day</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Daytime section end-->
+        
+        <!-- Gallery Section Start -->
+        <section id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="hashtag"></span>Our Food Gallery<span class="hashtag"></span></h2>
+                    <p class="section-subtitle">A taste of what we serve</p>
+                </div>
+                <div class="img-gallery">
+                    <div class="gallery-item">
+                        <img src="./img/gallery1.jpeg" alt="gallery1">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./img/gallery2.jpeg" alt="gallery2">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./img/gallery3.jpeg" alt="gallery3">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./img/gallery4.jpeg" alt="gallery4">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./img/gallery5.jpeg" alt="gallery5">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./img/gallery6.jpeg" alt="gallery6">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Gallery Section End -->
+        
+        <!-- Contact Section Start -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="hashtag"></span>Contact Us<span class="hashtag"></span></h2>
+                    <p class="section-subtitle">We'd love to hear from you</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div>
+                            <h3>ADDRESS</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Hosary Mosque, 6 October, Egypt</p>
+                            <p><i class="fas fa-phone"></i> Phone: 123456789</p>
+                            <p><i class="fas fa-envelope"></i> support@foodlover.com</p>
+                        </div>
+                        <div>
+                            <h3>WORKING HOURS</h3>
+                            <p>8:00 am to 11:00 pm on Weekdays</p>
+                            <p>11:00 am to 1:00 Am on Weekends</p>
+                        </div>
+                        <div>
+                            <h3>FOLLOW US</h3>
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <form>
+                        <input type="text" name="Name" id="name" placeholder="Full Name" required>
+                        <input type="email" name="email" id="email" placeholder="Email Address" required>
+                        <input type="text" name="subject" id="subject" placeholder="Subject" required>
+                        <textarea name="message" id="message" cols="30" rows="5" placeholder="Message" required></textarea>
+                        <button type="submit" class="btn btn-third">SEND MESSAGE</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Section End -->
+    </main>
+    
+    <!-- Footer Start -->
+    <footer id="footer">
+        <div class="container">
+            <p>Copyright &copy; 2025 All rights reserved | made by <b><a href="" target="_blank">OMNIA ABDELSHAFY</a></b></p>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- JavaScript -->
+   <script>// ========== تهيئة الموقع ==========
+    
+    // تأثير السكرول على شريط التنقل
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+    
+    // ========== القائمة المتنقلة ==========
+    
+    const menuToggle = document.getElementById('menu-toggle');
+    
+    if (menuToggle) {
+        // فتح/غلق القائمة
+        menuToggle.addEventListener('change', function() {
+            if (this.checked) {
+                // منع التمرير عند فتح القائمة
+                document.body.style.overflow = 'hidden';
+            } else {
+                // إعادة التمرير عند غلق القائمة
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // غلق القائمة عند النقر على رابط
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                menuToggle.checked = false;
+                document.body.style.overflow = 'auto';
+            });
+        });
+    }
+    
+    // ========== شاشة التحميل ==========
+    
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            document.body.classList.add('loaded');
+            document.getElementById('splashScreen').style.display = 'none';
+        }, 1000);
+    });
+    
+    // ========== زر العودة للأعلى ==========
+    
+    const backToTop = document.getElementById('backToTop');
+    if (backToTop) {
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        // النقر على الزر للعودة للأعلى
+        backToTop.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+    
+    // ========== تنعيم التمرير للروابط الداخلية ==========
+    
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // ========== تهيئة نهائية ==========
+    
+    console.log('Food Lover Restaurant - تم تحميل الموقع بنجاح!');</script>
+</body>
+</html>
